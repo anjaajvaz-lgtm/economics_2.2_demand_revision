@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243b">
+  <meta name="description" content="Interactive revision flashcards for OCR GCSE Economics J205, Topic 2.2 Demand.">
+  <title>OCR GCSE Economics — 2.2 Demand Flashcards</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --ink-2: #263853;
+      --muted: #64748b;
+      --paper: #f4f6fa;
+      --white: #ffffff;
+      --line: #e4e9f1;
+      --violet: #7059df;
+      --violet-dark: #5842c6;
+      --violet-pale: #f0edff;
+      --mint: #1d9b7b;
+      --mint-pale: #e7f7f1;
+      --amber: #b97716;
+      --amber-pale: #fff4df;
+      --rose: #c45b6d;
+      --shadow: 0 22px 58px rgba(23, 36, 59, .10);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); min-height: 100vh; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: var(--ink); color: #fff; padding: 14px 24px; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: .01em; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, #9a86ff, #6e57db); font-size: 17px; }
+    .topbar-note { color: #b9c5d6; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 38px 0 48px; }
+    .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 22px; margin-bottom: 24px; }
+    .eyebrow { color: var(--violet); font-weight: 800; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { margin: 0; color: var(--ink); font-size: clamp(34px, 5vw, 48px); line-height: 1.04; letter-spacing: -.045em; }
+    .hero p { color: var(--muted); margin: 11px 0 0; line-height: 1.55; max-width: 650px; font-size: 15px; }
+    .spec-chip { white-space: nowrap; border: 1px solid #ded8ff; border-radius: 999px; padding: 9px 13px; color: var(--violet-dark); background: var(--violet-pale); font-size: 12px; font-weight: 750; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 20px; }
+    .stat { border: 1px solid var(--line); background: var(--white); border-radius: 15px; padding: 14px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .stat-value { color: var(--ink); font-size: 25px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .stat-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--violet); margin-left: auto; }
+    .stat:nth-child(2) .stat-dot { background: var(--mint); }
+    .stat:nth-child(3) .stat-dot { background: #e2a13b; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 18px; }
+    .select-wrap { position: relative; flex: 1 1 205px; }
+    .select-wrap select, .search-wrap input { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfe; color: var(--ink); padding: 0 12px; outline: none; }
+    .select-wrap select:focus, .search-wrap input:focus { border-color: #a99bfa; box-shadow: 0 0 0 3px rgba(112,89,223,.12); }
+    .search-wrap { flex: 1 1 190px; }
+    .search-wrap input::placeholder { color: #98a3b4; }
+    .tool-btn { min-height: 42px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); padding: 0 13px; border-radius: 10px; font-weight: 700; font-size: 13px; transition: .18s ease; }
+    .tool-btn:hover { border-color: #c8c0fb; color: var(--violet-dark); background: #fbfaff; }
+    .review-toggle { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; font-weight: 650; padding: 0 5px; white-space: nowrap; }
+    .review-toggle input { accent-color: var(--violet); width: 16px; height: 16px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, .85fr); gap: 18px; align-items: start; }
+    .study-panel, .side-card { border: 1px solid var(--line); background: var(--white); border-radius: 18px; box-shadow: 0 7px 24px rgba(23,36,59,.035); }
+    .study-panel { padding: 20px; }
+    .study-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .card-count { color: var(--muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .category-pill { background: #f1efff; color: #624dce; border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+    .progress-track { height: 6px; background: #edf0f5; border-radius: 99px; overflow: hidden; margin: 0 0 18px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8069ef, #39b395); border-radius: inherit; transition: width .25s ease; }
+    .flashcard { perspective: 1400px; min-height: 350px; outline: none; }
+    .flashcard-inner { position: relative; min-height: 350px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.75,.2,1); }
+    .flashcard.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; min-height: 350px; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px clamp(20px, 5vw, 56px); overflow: hidden; }
+    .card-front { color: #fff; background: radial-gradient(circle at 85% 16%, rgba(160,145,255,.25), transparent 31%), linear-gradient(145deg, #283a59, #17243b 72%); }
+    .card-front::after { content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; right: -92px; bottom: -125px; box-shadow: 0 0 0 25px rgba(255,255,255,.025), 0 0 0 50px rgba(255,255,255,.02); }
+    .front-kicker { color: #c2b9ff; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 24px; }
+    .question { position: relative; z-index: 1; max-width: 610px; font-size: clamp(23px, 3.6vw, 32px); line-height: 1.28; font-weight: 760; letter-spacing: -.025em; }
+    .tap-hint { color: #bdc9dc; margin-top: 30px; font-size: 12px; font-weight: 600; }
+    .card-back { transform: rotateY(180deg); background: #fbfcff; border: 1px solid #e5e9f3; color: var(--ink); text-align: left; align-items: stretch; justify-content: flex-start; padding: 25px clamp(20px, 4vw, 38px); overflow-y: auto; }
+    .answer-kicker { color: var(--mint); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; text-align: left; }
+    .answer-text { white-space: pre-line; font-size: 16px; line-height: 1.56; font-weight: 600; }
+    .answer-text strong { color: var(--violet-dark); }
+    .example-box { margin-top: 16px; border-left: 3px solid #9c8af7; background: #f1efff; border-radius: 0 10px 10px 0; padding: 11px 13px; color: #423876; font-size: 13px; line-height: 1.48; }
+    .example-box b { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; color: #715ed2; }
+    .exam-tip { color: #715313; background: var(--amber-pale); border-radius: 9px; padding: 10px 12px; margin-top: 12px; font-size: 12px; line-height: 1.45; }
+    .exam-tip b { font-weight: 850; }
+    .graph-wrap { margin: 12px auto 0; width: min(100%, 380px); background: #fff; border: 1px solid #e6eaf1; border-radius: 12px; padding: 5px; }
+    .graph-wrap svg { width: 100%; height: auto; display: block; }
+    .card-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .control-btn { min-height: 46px; border-radius: 11px; border: 1px solid var(--line); color: var(--ink-2); background: #fff; font-weight: 750; font-size: 13px; transition: .16s ease; }
+    .control-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(23,36,59,.08); }
+    .control-btn.primary { background: var(--violet); color: #fff; border-color: var(--violet); }
+    .control-btn.primary:hover { background: var(--violet-dark); }
+    .rating-row { display: flex; gap: 10px; margin-top: 10px; }
+    .rating-btn { flex: 1; border: 1px solid transparent; border-radius: 10px; min-height: 42px; font-weight: 750; font-size: 13px; }
+    .rating-btn.learn { background: var(--amber-pale); color: #966313; border-color: #f2dfb7; }
+    .rating-btn.known { background: var(--mint-pale); color: #167b62; border-color: #ccefe3; }
+    .rating-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .keyboard-hint { color: #98a3b4; font-size: 11px; text-align: center; margin: 13px 0 0; }
+    .side-stack { display: grid; gap: 14px; }
+    .side-card { padding: 19px; }
+    .side-title { margin: 0 0 13px; font-size: 15px; letter-spacing: -.01em; }
+    .side-card p { color: var(--muted); margin: 0; font-size: 13px; line-height: 1.55; }
+    .formula { border-radius: 12px; padding: 15px 13px; background: #f1efff; color: #493b93; text-align: center; font-size: 15px; font-weight: 850; line-height: 1.5; margin-bottom: 10px; }
+    .formula small { display: block; color: #776bb0; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+    .rule-list { display: grid; gap: 10px; }
+    .rule { display: flex; gap: 10px; align-items: flex-start; color: #47566d; font-size: 12px; line-height: 1.45; }
+    .rule-icon { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; background: #edf1f8; color: var(--violet-dark); font-size: 11px; font-weight: 850; }
+    .syllabus-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .syllabus-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.4; color: #59677d; }
+    .checkmark { flex: 0 0 18px; height: 18px; width: 18px; display: grid; place-items: center; border-radius: 6px; color: #187e65; background: #e6f6f0; font-weight: 900; font-size: 11px; }
+    .empty-state { min-height: 320px; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 25px; }
+    .empty-state h2 { color: var(--ink); margin: 0 0 8px; font-size: 22px; }
+    .empty-state p { margin: 0 0 16px; font-size: 13px; }
+    .sources { color: #8b96a8; font-size: 11px; line-height: 1.6; margin-top: 24px; padding: 15px 2px 0; border-top: 1px solid var(--line); }
+    .sources a { color: #6c5ac9; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .22s ease; background: #17243b; color: #fff; border-radius: 999px; padding: 11px 16px; box-shadow: var(--shadow); font-size: 12px; font-weight: 700; z-index: 5; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 840px) { .layout { grid-template-columns: 1fr; } .side-stack { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 17px; }
+      .topbar-note { display: none; }
+      .page { width: min(100% - 24px, 540px); padding-top: 26px; }
+      .hero { display: block; }
+      .spec-chip { display: inline-block; margin-top: 15px; }
+      .stats { gap: 7px; }
+      .stat { padding: 11px 10px; border-radius: 12px; }
+      .stat-label { font-size: 10px; }
+      .stat-value { font-size: 22px; }
+      .toolbar { padding: 10px; gap: 8px; }
+      .tool-btn { flex: 1 1 42%; }
+      .review-toggle { flex: 1 1 100%; padding: 3px 2px; }
+      .study-panel { padding: 13px; }
+      .flashcard, .flashcard-inner, .card-face { min-height: 360px; }
+      .card-face { padding: 27px 20px; }
+      .card-back { padding: 21px 17px; }
+      .question { font-size: 25px; }
+      .answer-text { font-size: 14px; }
+      .card-controls { gap: 7px; }
+      .control-btn { font-size: 12px; min-height: 44px; }
+      .side-stack { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">↗</span><span>ECONOMICS<span style="color:#a99bfa">LAB</span></span></div>
+      <div class="topbar-note">GCSE revision · built for active recall</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">OCR GCSE Economics · J205 · Component 1</div>
+        <h1>2.2 Demand</h1>
+        <p>Master demand curves, shifts and movements, market demand, and price elasticity of demand. Cards include definitions, data questions, worked calculations and evaluation.</p>
+      </div>
+      <div class="spec-chip">Specification-aligned · Version 2.0</div>
+    </section>
+
+    <section class="stats" aria-label="Your revision progress">
+      <div class="stat"><div><div class="stat-label">Total flashcards</div><div class="stat-value" id="totalStat">0</div></div><span class="stat-dot"></span></div>
+      <div class="stat"><div><div class="stat-label">Confident</div><div class="stat-value" id="knownStat">0</div></div><span class="stat-dot"></span></div>
+      <div class="stat"><div><div class="stat-label">Still practising</div><div class="stat-value" id="reviewStat">0</div></div><span class="stat-dot"></span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Flashcard filters and actions">
+      <div class="select-wrap"><select id="categoryFilter" aria-label="Filter by topic"><option value="all">All sections</option></select></div>
+      <div class="search-wrap"><input id="searchInput" type="search" placeholder="Search a term or question…" aria-label="Search flashcards"></div>
+      <button class="tool-btn" id="shuffleBtn" type="button">⤨ Shuffle</button>
+      <button class="tool-btn" id="resetBtn" type="button">↺ Reset progress</button>
+      <label class="review-toggle"><input type="checkbox" id="reviewOnly"> Practise cards I haven't mastered</label>
+    </section>
+
+    <section class="layout">
+      <div class="study-panel">
+        <div class="study-top">
+          <span class="category-pill" id="categoryLabel">FOUNDATIONS</span>
+          <span class="card-count" id="cardCount">Card 1 of 1</span>
+        </div>
+        <div class="progress-track" aria-label="Deck mastery progress"><div class="progress-fill" id="progressFill"></div></div>
+        <div id="cardArea">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard. Press Enter or Space to reveal the answer.">
+            <div class="flashcard-inner">
+              <div class="card-face card-front">
+                <div class="front-kicker">Think · then reveal</div>
+                <div class="question" id="questionText"></div>
+                <div class="tap-hint">Tap or press Space to reveal the answer</div>
+              </div>
+              <div class="card-face card-back">
+                <div class="answer-kicker">The answer</div>
+                <div class="answer-text" id="answerText"></div>
+                <div class="graph-wrap" id="graphWrap" hidden></div>
+                <div class="example-box" id="exampleBox" hidden><b>Example / application</b><span id="exampleText"></span></div>
+                <div class="exam-tip" id="examTip" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-controls" id="cardControls">
+          <button class="control-btn" id="prevBtn" type="button">← Previous</button>
+          <button class="control-btn primary" id="flipBtn" type="button">Reveal answer</button>
+          <button class="control-btn" id="nextBtn" type="button">Next →</button>
+        </div>
+        <div class="rating-row" id="ratingRow">
+          <button class="rating-btn learn" id="learnBtn" type="button">↻ Still practising</button>
+          <button class="rating-btn known" id="knownBtn" type="button">✓ I know this</button>
+        </div>
+        <p class="keyboard-hint">Keyboard: Space = reveal · ← / → = previous / next</p>
+      </div>
+
+      <aside class="side-stack">
+        <section class="side-card">
+          <h2 class="side-title">PED calculation</h2>
+          <div class="formula"><small>Price elasticity of demand</small>PED = % change in quantity demanded<br>÷ % change in price</div>
+          <p>Use the absolute value when classifying elasticity. The result is usually negative because price and quantity demanded move in opposite directions.</p>
+        </section>
+        <section class="side-card">
+          <h2 class="side-title">Two distinctions to nail</h2>
+          <div class="rule-list">
+            <div class="rule"><span class="rule-icon">1</span><span><b>Own price changes</b> → movement along the same curve (extension or contraction).</span></div>
+            <div class="rule"><span class="rule-icon">2</span><span><b>Any other demand factor changes</b> → the whole curve shifts (increase or decrease).</span></div>
+            <div class="rule"><span class="rule-icon">3</span><span><b>Market demand</b> → add consumers’ quantities at each price, not their prices.</span></div>
+          </div>
+        </section>
+        <section class="side-card">
+          <h2 class="side-title">OCR 2.2 checklist</h2>
+          <ul class="syllabus-list">
+            <li><span class="checkmark">✓</span><span>Define demand and explain demand curves.</span></li>
+            <li><span class="checkmark">✓</span><span>Use data for individual and market demand.</span></li>
+            <li><span class="checkmark">✓</span><span>Draw shifts and movements along curves.</span></li>
+            <li><span class="checkmark">✓</span><span>Analyse causes and consequences.</span></li>
+            <li><span class="checkmark">✓</span><span>Explain PED and draw different elasticities.</span></li>
+            <li><span class="checkmark">✓</span><span>Evaluate why PED matters to consumers and producers.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="sources">
+      <b>Content and scope:</b> mapped to OCR GCSE Economics (J205), Topic 2.2 Demand, Component 1. Definitions and explanations are paraphrased; numerical examples are original practice examples. The PED/revenue cards support application and evaluation of the specification objective.<br>
+      <b>References:</b> <a href="https://www.ocr.org.uk/Images/306377-specification-accredited-gcse-economics-j205.pdf" target="_blank" rel="noopener">OCR J205 specification</a> · <a href="https://marlbridge.com/resources/ocr-gcse-economics-j205-demand-revision-notes/" target="_blank" rel="noopener">Marlbridge: Demand revision notes</a> · <a href="https://media.hachettelearning.com/media/medialibraries/hodder/answers-and-extras/economics/9781398351943/8351943-ocr-gcse-econ-workbook-answers.pdf#page=6" target="_blank" rel="noopener">Hodder OCR GCSE Economics workbook answers</a>.
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+    const STORAGE_KEY = "economicslab-ocr-j205-demand-progress-v1";
+
+    // All examples and card wording are original paraphrases for revision.
+    const deck = [
+      {id:"d01",cat:"Foundations",front:"What is demand?",back:"Demand is the quantity of a good or service consumers are willing and able to buy at each price over a period of time.",example:"A person wanting a new phone is not enough: they must also be able and prepared to pay for it."},
+      {id:"d02",cat:"Foundations",front:"Why are willingness AND ability both needed for demand?",back:"Willingness means wanting and choosing to buy. Ability means having the resources, usually money, to pay. Both are needed for effective demand.",example:"Someone may want a £900 laptop but cannot afford it. That want does not become effective demand."},
+      {id:"d03",cat:"Foundations",front:"State the law of demand.",back:"Ceteris paribus, when a good's price falls, quantity demanded rises; when its price rises, quantity demanded falls.",example:"If cinema tickets become cheaper, more tickets are likely to be bought, other things equal."},
+      {id:"d04",cat:"Foundations",front:"What does ceteris paribus mean in demand analysis?",back:"'All other things being equal'. It means assuming other influences on demand stay constant so the effect of a price change can be isolated."},
+      {id:"d05",cat:"Foundations",front:"What is the difference between demand and quantity demanded?",back:"Demand describes the whole relationship between price and quantities consumers are willing and able to buy. Quantity demanded is the amount bought at one particular price."},
+      {id:"d06",cat:"Demand curves & data",front:"What is individual demand?",back:"The quantity one consumer is willing and able to buy at each possible price over a period of time."},
+      {id:"d07",cat:"Demand curves & data",front:"What is market demand?",back:"The total quantity all consumers in a market are willing and able to buy at each price over a period of time."},
+      {id:"d08",cat:"Demand curves & data",front:"How do you calculate market demand from individual demand data?",back:"Add the quantities demanded by every consumer at the same price. Repeat this for each price. Do not add the prices.",example:"At £5, three consumers demand 4, 2 and 7 units. Market demand = 4 + 2 + 7 = 13 units."},
+      {id:"d09",cat:"Demand curves & data",front:"Which variables go on the axes of a demand curve?",back:"Price on the vertical (y) axis; quantity demanded on the horizontal (x) axis. Label both axes, include units where given, and label the curve D.",visual:"demand"},
+      {id:"d10",cat:"Demand curves & data",front:"How does a normal demand curve slope, and why?",back:"It slopes downwards from left to right. A lower price makes the product more affordable and attractive compared with alternatives, so quantity demanded generally rises.",visual:"demand"},
+      {id:"d11",cat:"Demand curves & data",front:"When plotting demand data, what do you do with each price–quantity pair?",back:"Read the quantity on the horizontal axis and the matching price on the vertical axis, plot the point, then join the points with a suitable line. Label the curve D.",example:"A quantity of 20 at a price of £6 is plotted at (20, £6): quantity first, price second."},
+      {id:"d12",cat:"Demand curves & data",front:"At every price, why is market demand normally at least as large as one consumer's demand?",back:"Market demand adds the quantities demanded by all consumers. It therefore lies to the right of, or overlaps, an individual consumer's demand curve."},
+      {id:"d13",cat:"Movements vs shifts",front:"What causes a movement along a demand curve?",back:"A change in the good's own price, with other demand factors held constant. The curve itself does not move.",exam:"Use the phrase 'change in quantity demanded', not 'change in demand'."},
+      {id:"d14",cat:"Movements vs shifts",front:"What is an extension in demand?",back:"A movement down and to the right along the same demand curve, caused by a fall in the good's own price. Quantity demanded increases.",visual:"demand",example:"The price falls from £8 to £6 and consumers buy more of the same product."},
+      {id:"d15",cat:"Movements vs shifts",front:"What is a contraction in demand?",back:"A movement up and to the left along the same demand curve, caused by a rise in the good's own price. Quantity demanded decreases.",visual:"demand",example:"The price of a cinema ticket rises, so fewer tickets are bought."},
+      {id:"d16",cat:"Movements vs shifts",front:"What causes the whole demand curve to shift?",back:"A change in a factor other than the good's own price, such as income, tastes, advertising, population, or the prices of related goods."},
+      {id:"d17",cat:"Movements vs shifts",front:"What is an increase in demand?",back:"The entire demand curve shifts right. Consumers are willing and able to buy more at every price.",visual:"shiftRight"},
+      {id:"d18",cat:"Movements vs shifts",front:"What is a decrease in demand?",back:"The entire demand curve shifts left. Consumers are willing and able to buy less at every price.",visual:"shiftLeft"},
+      {id:"d19",cat:"Movements vs shifts",front:"A product's own price falls. Shift or movement?",back:"Movement along the existing demand curve: an extension in demand. The fall in its own price increases quantity demanded."},
+      {id:"d20",cat:"Movements vs shifts",front:"Consumer incomes rise. Shift or movement?",back:"A shift of the demand curve, because income is not the good's own price. For a normal good, demand shifts right; for an inferior good, it may shift left."},
+      {id:"d21",cat:"Factors shifting demand",front:"What is a normal good? What happens to its demand when income rises?",back:"A normal good is one for which demand tends to rise as consumer income rises. Its demand curve shifts right, other factors unchanged.",example:"Higher incomes may increase demand for restaurant meals or newer technology."},
+      {id:"d22",cat:"Factors shifting demand",front:"What is an inferior good? What may happen when income rises?",back:"An inferior good is one for which demand tends to fall as income rises, because consumers switch towards preferred alternatives. Its demand curve may shift left.",example:"Some consumers may buy fewer basic own-brand products when their income increases."},
+      {id:"d23",cat:"Factors shifting demand",front:"What is a substitute good?",back:"A product that can be used instead of another product to satisfy a similar want." ,example:"Tea and coffee can be substitutes for some consumers."},
+      {id:"d24",cat:"Factors shifting demand",front:"If the price of a substitute rises, what happens to demand for this good?",back:"Demand for this good tends to increase and its curve shifts right, because the substitute has become relatively more expensive.",example:"If train fares rise, some travellers may switch to coach journeys."},
+      {id:"d25",cat:"Factors shifting demand",front:"What is a complementary good?",back:"A product that is used together with another product. A change in demand for one can affect demand for the other.",example:"Games consoles and games; printers and ink."},
+      {id:"d26",cat:"Factors shifting demand",front:"If the price of a complement rises, what usually happens to demand for this good?",back:"Demand for this good tends to decrease and its curve shifts left, because buying or using the pair together becomes more expensive.",example:"If printer prices rise, demand for compatible printer ink may fall."},
+      {id:"d27",cat:"Factors shifting demand",front:"How can changing tastes, fashion or popularity shift demand?",back:"If a product becomes more popular, demand increases and shifts right. If it becomes less fashionable, demand decreases and shifts left.",example:"A trend on social media could increase demand for a particular style of trainer."},
+      {id:"d28",cat:"Factors shifting demand",front:"How can advertising affect demand?",back:"Successful advertising can make more consumers aware of or prefer a product, shifting demand to the right. Ineffective advertising may have little effect."},
+      {id:"d29",cat:"Factors shifting demand",front:"How can population changes affect market demand?",back:"A larger number of potential buyers can increase market demand, shifting the curve right. A fall in the number of buyers can shift it left.",example:"New housing in an area may raise local demand for supermarket services."},
+      {id:"d30",cat:"Factors shifting demand",front:"How can seasons or weather affect demand?",back:"Demand for seasonal or weather-related goods can rise when conditions make them more useful, shifting demand right; it can fall when conditions change.",example:"Hot weather may increase demand for fans, cold drinks and sun cream."},
+      {id:"d31",cat:"Factors shifting demand",front:"How might expectations of future prices affect demand now?",back:"If consumers expect a price to rise soon, they may buy more now, shifting current demand right. Expected future price falls may delay purchases and reduce current demand."},
+      {id:"d32",cat:"Analysis & consequences",front:"Give a clear analysis chain for a rightward shift in demand.",back:"Identify the cause → state that demand shifts right → explain that more is demanded at each price → analyse effects on consumers and producers. If supply is unchanged, a shortage at the old price can put upward pressure on price.",exam:"Keep the cause separate from the consequence. State the direction of the curve shift explicitly."},
+      {id:"d33",cat:"Analysis & consequences",front:"If demand shifts right and supply is unchanged, what may happen to equilibrium price and quantity?",back:"At the old price, quantity demanded exceeds quantity supplied (a shortage). This puts upward pressure on price. The new equilibrium usually has a higher price and a higher quantity traded.",exam:"The 'supply unchanged' condition matters: the final equilibrium effect depends on both demand and supply."},
+      {id:"d34",cat:"Analysis & consequences",front:"If demand shifts left and supply is unchanged, what may happen to equilibrium price and quantity?",back:"At the old price, quantity supplied exceeds quantity demanded (a surplus). This puts downward pressure on price. The new equilibrium usually has a lower price and a lower quantity traded."},
+      {id:"d35",cat:"Analysis & consequences",front:"Who may benefit when demand for a product increases? Who may lose out?",back:"Producers may sell more and, if the market price rises, earn more revenue. Consumers who value the product may obtain it, but some may pay more or be priced out.",exam:"The outcome depends on supply conditions, costs, competition and how strongly demand changes."},
+      {id:"d36",cat:"PED: meaning & calculation",front:"What is price elasticity of demand (PED)?",back:"PED measures how responsive quantity demanded is to a change in the good's own price. It compares the percentage change in quantity demanded with the percentage change in price."},
+      {id:"d37",cat:"PED: meaning & calculation",front:"Write the formula for price elasticity of demand.",back:"PED = percentage change in quantity demanded ÷ percentage change in price. Use the size (absolute value) of the answer to classify elasticity.",example:"A 10% price rise and a 5% fall in quantity demanded gives PED = −5 ÷ 10 = −0.5, or 0.5 in absolute value."},
+      {id:"d38",cat:"PED: meaning & calculation",front:"How do you calculate percentage change?",back:"Percentage change = (new value − original value) ÷ original value × 100. Use the original value as the base."},
+      {id:"d39",cat:"PED: meaning & calculation",front:"A price rises from £10 to £12. What is the percentage change in price?",back:"Change = £2. Percentage change = £2 ÷ £10 × 100 = 20% increase."},
+      {id:"d40",cat:"PED: meaning & calculation",front:"Price rises by 20%; quantity demanded falls by 20%. Calculate PED and classify it.",back:"PED = −20% ÷ 20% = −1. Its absolute value is 1, so demand is unit elastic: the percentage changes are equal."},
+      {id:"d41",cat:"PED: meaning & calculation",front:"What do PED values tell you?",back:"Ignoring the negative sign: PED greater than 1 = elastic; between 0 and 1 = inelastic; exactly 1 = unit elastic; 0 = perfectly inelastic; infinite = perfectly elastic."},
+      {id:"d42",cat:"PED: curves & factors",front:"What does elastic demand mean?",back:"Quantity demanded is relatively responsive to a price change: the percentage change in quantity demanded is greater than the percentage change in price. PED is greater than 1 in absolute value.",visual:"elastic"},
+      {id:"d43",cat:"PED: curves & factors",front:"What does inelastic demand mean?",back:"Quantity demanded is relatively unresponsive to a price change: the percentage change in quantity demanded is smaller than the percentage change in price. PED is between 0 and 1 in absolute value.",visual:"inelastic"},
+      {id:"d44",cat:"PED: curves & factors",front:"How are relatively elastic and relatively inelastic demand curves drawn?",back:"Relatively elastic demand is drawn flatter (more horizontal). Relatively inelastic demand is drawn steeper. These are relative shapes, not perfectly elastic or inelastic curves.",visual:"compare"},
+      {id:"d45",cat:"PED: curves & factors",front:"What does perfectly inelastic demand look like?",back:"A vertical demand curve: quantity demanded does not change when price changes. PED = 0.",visual:"perfectInelastic"},
+      {id:"d46",cat:"PED: curves & factors",front:"What does perfectly elastic demand look like?",back:"A horizontal demand curve: consumers are willing to buy at one price, but demand falls to zero above it. PED is infinite in the simplified model.",visual:"perfectElastic"},
+      {id:"d47",cat:"PED: curves & factors",front:"How does the availability of close substitutes affect PED?",back:"More numerous and closer substitutes usually make demand more elastic because consumers can switch when the price rises. Few substitutes usually make demand more inelastic."},
+      {id:"d48",cat:"PED: curves & factors",front:"How does necessity versus luxury affect PED?",back:"Necessities often have more inelastic demand because people still need them after a price rise. Luxuries often have more elastic demand because purchases can be delayed or dropped. This is a tendency, not a rule."},
+      {id:"d49",cat:"PED: curves & factors",front:"Why can a product taking a large share of income have more elastic demand?",back:"A price rise takes a larger amount from the consumer's budget, making them more likely to cut purchases or switch to alternatives."},
+      {id:"d50",cat:"PED: curves & factors",front:"How can time affect PED?",back:"Demand often becomes more elastic over time because consumers have more opportunity to find substitutes, change habits or adjust their purchases."},
+      {id:"d51",cat:"PED: curves & factors",front:"How can habit or brand loyalty affect PED?",back:"Strong habits or brand loyalty can make consumers less responsive to price changes, reducing PED. However, loyalty may weaken if prices rise substantially or alternatives improve."},
+      {id:"d52",cat:"PED & evaluation",front:"For elastic demand, what happens to total revenue when price changes?",back:"A price rise usually reduces total revenue because the percentage fall in quantity demanded is larger. A price cut usually increases total revenue because the percentage rise in quantity demanded is larger.",example:"Price × quantity sold = total revenue."},
+      {id:"d53",cat:"PED & evaluation",front:"For inelastic demand, what happens to total revenue when price changes?",back:"A price rise usually increases total revenue because quantity demanded falls by a smaller percentage. A price cut usually reduces total revenue because quantity demanded rises by a smaller percentage."},
+      {id:"d54",cat:"PED & evaluation",front:"How do you calculate total revenue?",back:"Total revenue = price × quantity sold. Compare revenue before and after a price change to see the overall effect.",example:"At £5 each, 100 items sold gives revenue of £500. At £6 each, 90 sold gives revenue of £540."},
+      {id:"d55",cat:"PED & evaluation",front:"Why is PED important to producers when setting prices?",back:"It helps firms estimate how sales and total revenue may respond to a price change. A firm with relatively inelastic demand may have more scope to raise prices; one with elastic demand risks losing many sales.",exam:"A firm should also consider costs, competitors, capacity and its wider objectives."},
+      {id:"d56",cat:"PED & evaluation",front:"Why is PED important to consumers?",back:"It helps consumers understand how easily they can reduce purchases or switch to alternatives after a price rise. Inelastic demand for essentials can make households more exposed to price increases."},
+      {id:"d57",cat:"PED & evaluation",front:"Why might a business try to make its product's demand less elastic?",back:"Branding, quality, customer service and product differentiation may make consumers less willing to switch to alternatives. This can make demand less price responsive, although it is not guaranteed."},
+      {id:"d58",cat:"PED & evaluation",front:"Give two limitations of using a PED estimate to make a business decision.",back:"It is based on a particular market and time period, so behaviour may change. Also, other factors (such as income, competitors or advertising) may change at the same time, making the price effect hard to isolate."},
+      {id:"d59",cat:"PED & evaluation",front:"Why does a producer need more than PED before deciding to raise its price?",back:"PED predicts the likely change in sales revenue, but the firm must also consider production costs, profit margins, competitors' prices, capacity and its objectives. Higher revenue does not automatically mean higher profit."},
+      {id:"d60",cat:"Exam technique",front:"What is a common mistake when explaining a shift in demand?",back:"Calling it an extension or contraction. An extension/contraction is a movement caused by the good's own price. A shift is caused by another factor and changes demand at every price.",exam:"Always identify whether the good's own price changed before naming the diagram."},
+      {id:"d61",cat:"Exam technique",front:"What is a common mistake when calculating market demand?",back:"Adding the prices or adding quantities from different price rows. Correct method: at each single price, add the quantities demanded by all consumers."},
+      {id:"d62",cat:"Exam technique",front:"What is a common mistake when calculating or interpreting PED?",back:"Putting the percentage change in price on top, or treating the minus sign as meaning 'inelastic'. Use % change in quantity demanded ÷ % change in price, then classify by the absolute value."},
+      {id:"d63",cat:"Exam technique",front:"What should a strong evaluation of PED include?",back:"Explain why PED matters, show how the effect differs with elastic and inelastic demand, then qualify the judgement using context (substitutes, time, income share, costs or competitors). Finish with a reasoned conclusion.",exam:"A judgement is stronger when it answers 'how important?' in the specific market rather than saying 'it depends' alone."}
+    ];
+
+    const state = {
+      order: deck.map(card => card.id),
+      index: 0,
+      flipped: false,
+      category: "all",
+      query: "",
+      reviewOnly: false,
+      progress: loadProgress()
+    };
+
+    function loadProgress() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return stored && typeof stored === "object" ? stored : {};
+      } catch (error) { return {}; }
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); }
+      catch (error) { showToast("Progress could not be saved in this browser."); }
+    }
+    function getCards() {
+      const byId = new Map(deck.map(card => [card.id, card]));
+      return state.order.map(id => byId.get(id)).filter(Boolean).filter(card => {
+        const categoryMatch = state.category === "all" || card.cat === state.category;
+        const text = (card.front + " " + card.back + " " + (card.example || "")).toLowerCase();
+        const searchMatch = !state.query || text.includes(state.query);
+        const reviewMatch = !state.reviewOnly || state.progress[card.id] !== "known";
+        return categoryMatch && searchMatch && reviewMatch;
+      });
+    }
+    function setFlipped(value) {
+      state.flipped = value;
+      const card = document.getElementById("flashcard");
+      if (card) card.classList.toggle("is-flipped", value);
+      document.getElementById("flipBtn").textContent = value ? "Show question" : "Reveal answer";
+      document.getElementById("ratingRow").style.opacity = value ? "1" : ".55";
+      document.getElementById("learnBtn").disabled = !value;
+      document.getElementById("knownBtn").disabled = !value;
+    }
+    function graphSvg(type) {
+      const axis = '<path d="M42 18 V174 H316" fill="none" stroke="#66758c" stroke-width="1.8"/><path d="M37 25 L42 17 L47 25 M309 169 L316 174 L309 179" fill="none" stroke="#66758c" stroke-width="1.8"/><text x="13" y="24" font-size="11" fill="#53627a">Price</text><text x="274" y="199" font-size="11" fill="#53627a">Quantity</text><text x="29" y="188" font-size="10" fill="#7c8799">0</text>';
+      const demand = '<path d="M82 38 C132 77 198 119 282 157" fill="none" stroke="#7059df" stroke-width="3.5" stroke-linecap="round"/><text x="288" y="161" font-size="13" font-weight="700" fill="#7059df">D</text>';
+      const base = '<svg viewBox="0 0 340 215" role="img" aria-label="Economic demand curve diagram">' + axis;
+      const end = '</svg>';
+      if (type === "shiftRight") return base + '<path d="M70 38 C120 77 178 119 252 157" fill="none" stroke="#a7a0c7" stroke-width="3" stroke-dasharray="5 5"/><text x="255" y="163" font-size="12" fill="#8b84a9">D₀</text><path d="M116 38 C166 77 224 119 298 157" fill="none" stroke="#159b79" stroke-width="3.5"/><text x="301" y="163" font-size="12" font-weight="700" fill="#159b79">D₁</text><path d="M172 92 H219 M213 86 L219 92 L213 98" fill="none" stroke="#159b79" stroke-width="2"/><text x="128" y="22" font-size="11" fill="#159b79">Increase in demand</text>' + end;
+      if (type === "shiftLeft") return base + '<path d="M116 38 C166 77 224 119 298 157" fill="none" stroke="#a7a0c7" stroke-width="3" stroke-dasharray="5 5"/><text x="301" y="163" font-size="12" fill="#8b84a9">D₀</text><path d="M70 38 C120 77 178 119 252 157" fill="none" stroke="#d17a4b" stroke-width="3.5"/><text x="255" y="163" font-size="12" font-weight="700" fill="#d17a4b">D₁</text><path d="M219 92 H172 M178 86 L172 92 L178 98" fill="none" stroke="#d17a4b" stroke-width="2"/><text x="128" y="22" font-size="11" fill="#d17a4b">Decrease in demand</text>' + end;
+      if (type === "elastic") return base + '<path d="M65 97 C130 92 207 91 286 90" fill="none" stroke="#159b79" stroke-width="3.5" stroke-linecap="round"/><text x="286" y="84" font-size="12" font-weight="700" fill="#159b79">D</text><text x="92" y="38" font-size="11" fill="#53627a">Relatively flat</text>' + end;
+      if (type === "inelastic") return base + '<path d="M166 32 C173 72 181 118 194 163" fill="none" stroke="#d17a4b" stroke-width="3.5" stroke-linecap="round"/><text x="199" y="165" font-size="12" font-weight="700" fill="#d17a4b">D</text><text x="212" y="38" font-size="11" fill="#53627a">Relatively steep</text>' + end;
+      if (type === "perfectInelastic") return base + '<path d="M180 25 V166" fill="none" stroke="#d17a4b" stroke-width="3.5"/><text x="188" y="35" font-size="12" font-weight="700" fill="#d17a4b">D</text><text x="206" y="82" font-size="11" fill="#53627a">Vertical</text>' + end;
+      if (type === "perfectElastic") return base + '<path d="M55 105 H300" fill="none" stroke="#159b79" stroke-width="3.5"/><text x="302" y="109" font-size="12" font-weight="700" fill="#159b79">D</text><text x="196" y="91" font-size="11" fill="#53627a">Horizontal</text>' + end;
+      if (type === "compare") return base + '<path d="M65 96 C130 91 207 91 286 90" fill="none" stroke="#159b79" stroke-width="3.5"/><text x="290" y="88" font-size="11" fill="#159b79">Elastic</text><path d="M158 28 C167 72 181 119 198 163" fill="none" stroke="#d17a4b" stroke-width="3.5"/><text x="202" y="165" font-size="11" fill="#d17a4b">Inelastic</text>' + end;
+      return base + demand + end;
+    }
+    function render() {
+      const cards = getCards();
+      const total = deck.length;
+      const known = deck.filter(card => state.progress[card.id] === "known").length;
+      const review = deck.filter(card => state.progress[card.id] !== "known").length;
+      document.getElementById("totalStat").textContent = total;
+      document.getElementById("knownStat").textContent = known;
+      document.getElementById("reviewStat").textContent = review;
+      document.getElementById("progressFill").style.width = (known / total * 100) + "%";
+
+      const area = document.getElementById("cardArea");
+      const controls = document.getElementById("cardControls");
+      const rating = document.getElementById("ratingRow");
+      if (!cards.length) {
+        area.innerHTML = '<div class="empty-state"><div><h2>Nothing to practise here</h2><p>No cards match these filters. Try another section or turn off the practice-only filter.</p><button class="tool-btn" id="clearFiltersBtn" type="button">Clear filters</button></div></div>';
+        document.getElementById("clearFiltersBtn").addEventListener("click", clearFilters);
+        controls.hidden = true; rating.hidden = true;
+        document.getElementById("cardCount").textContent = "0 cards";
+        document.getElementById("categoryLabel").textContent = "NO MATCHES";
+        return;
+      }
+      controls.hidden = false; rating.hidden = false;
+      if (state.index >= cards.length) state.index = 0;
+      if (state.index < 0) state.index = cards.length - 1;
+      const current = cards[state.index];
+      if (!document.getElementById("flashcard")) {
+        area.innerHTML = '<div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard. Press Enter or Space to reveal the answer."><div class="flashcard-inner"><div class="card-face card-front"><div class="front-kicker">Think · then reveal</div><div class="question" id="questionText"></div><div class="tap-hint">Tap or press Space to reveal the answer</div></div><div class="card-face card-back"><div class="answer-kicker">The answer</div><div class="answer-text" id="answerText"></div><div class="graph-wrap" id="graphWrap" hidden></div><div class="example-box" id="exampleBox" hidden><b>Example / application</b><span id="exampleText"></span></div><div class="exam-tip" id="examTip" hidden></div></div></div></div>';
+      }
+      document.getElementById("questionText").textContent = current.front;
+      document.getElementById("answerText").textContent = current.back;
+      document.getElementById("categoryLabel").textContent = current.cat.toUpperCase();
+      document.getElementById("cardCount").textContent = `Card ${state.index + 1} of ${cards.length}`;
+      const exampleBox = document.getElementById("exampleBox");
+      exampleBox.hidden = !current.example;
+      document.getElementById("exampleText").textContent = current.example || "";
+      const tip = document.getElementById("examTip");
+      tip.hidden = !current.exam;
+      tip.innerHTML = current.exam ? "<b>Exam focus:</b> " + escapeHtml(current.exam) : "";
+      const graph = document.getElementById("graphWrap");
+      graph.hidden = !current.visual;
+      graph.innerHTML = current.visual ? graphSvg(current.visual) : "";
+      const flashcard = document.getElementById("flashcard");
+      flashcard.classList.toggle("is-flipped", state.flipped);
+      flashcard.setAttribute("aria-label", state.flipped ? "Answer side of flashcard. Press Enter or Space to show the question." : "Question side of flashcard. Press Enter or Space to reveal the answer.");
+      document.getElementById("flipBtn").textContent = state.flipped ? "Show question" : "Reveal answer";
+      document.getElementById("learnBtn").disabled = !state.flipped;
+      document.getElementById("knownBtn").disabled = !state.flipped;
+      document.getElementById("ratingRow").style.opacity = state.flipped ? "1" : ".55";
+      document.getElementById("prevBtn").disabled = cards.length <= 1;
+      document.getElementById("nextBtn").disabled = cards.length <= 1;
+    }
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function flip() { state.flipped = !state.flipped; render(); }
+    function go(delta) {
+      const length = getCards().length;
+      if (!length) return;
+      state.index = (state.index + delta + length) % length;
+      state.flipped = false;
+      render();
+    }
+    function rate(value) {
+      const cards = getCards();
+      if (!cards.length || !state.flipped) return;
+      const current = cards[state.index];
+      state.progress[current.id] = value;
+      saveProgress();
+      state.flipped = false;
+      const newCards = getCards();
+      if (newCards.length === 0) state.index = 0;
+      else if (state.reviewOnly && value === "known") state.index = state.index >= newCards.length ? 0 : state.index;
+      else state.index = (state.index + 1) % newCards.length;
+      render();
+      showToast(value === "known" ? "Marked as confident ✓" : "Added to your practice pile ↻");
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function clearFilters() {
+      state.category = "all"; state.query = ""; state.reviewOnly = false; state.index = 0; state.flipped = false;
+      document.getElementById("categoryFilter").value = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("reviewOnly").checked = false;
+      render();
+    }
+    function shuffle() {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.index = 0; state.flipped = false; render(); showToast("Deck shuffled");
+    }
+    function resetProgress() {
+      if (!window.confirm("Reset all saved confidence ratings for this deck?")) return;
+      state.progress = {}; saveProgress(); state.index = 0; state.flipped = false; render(); showToast("Progress reset");
+    }
+
+    const categories = [...new Set(deck.map(card => card.cat))];
+    const categorySelect = document.getElementById("categoryFilter");
+    categories.forEach(category => {
+      const option = document.createElement("option"); option.value = category; option.textContent = category; categorySelect.appendChild(option);
+    });
+    categorySelect.addEventListener("change", event => { state.category = event.target.value; state.index = 0; state.flipped = false; render(); });
+    document.getElementById("searchInput").addEventListener("input", event => { state.query = event.target.value.trim().toLowerCase(); state.index = 0; state.flipped = false; render(); });
+    document.getElementById("reviewOnly").addEventListener("change", event => { state.reviewOnly = event.target.checked; state.index = 0; state.flipped = false; render(); });
+    document.getElementById("shuffleBtn").addEventListener("click", shuffle);
+    document.getElementById("resetBtn").addEventListener("click", resetProgress);
+    document.getElementById("prevBtn").addEventListener("click", () => go(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => go(1));
+    document.getElementById("flipBtn").addEventListener("click", flip);
+    document.getElementById("learnBtn").addEventListener("click", () => rate("review"));
+    document.getElementById("knownBtn").addEventListener("click", () => rate("known"));
+    // Delegate these events so tap/keyboard flipping still works after an empty
+    // search result is cleared and the flashcard element is rebuilt.
+    document.getElementById("cardArea").addEventListener("click", event => {
+      if (event.target.closest("#flashcard")) flip();
+    });
+    document.getElementById("cardArea").addEventListener("keydown", event => {
+      if (event.target.closest("#flashcard") && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault(); event.stopPropagation(); flip();
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.target.matches("input, select, textarea, button")) return;
+      if (event.key === "ArrowRight") go(1);
+      else if (event.key === "ArrowLeft") go(-1);
+      else if (event.key === " ") { event.preventDefault(); flip(); }
+    });
+    render();
+  </script>
+</body>
+</html>
